@@ -1,13 +1,13 @@
 package com.gestor_tareas;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
 import com.estado_tareas.estados;
 import com.prioridades.prioridad;
 import com.tareas.tareas;
 import com.usuario.usuario;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.Collectors;
 
 public class gestor {
 
@@ -60,7 +60,7 @@ public class gestor {
         if (tarea == null || usuario == null) {
             return false;
         }
-        tarea.setAsignado(usuario);
+        tarea.setAsignado(usuario); // ← corregido: se guarda el objeto completo
         return true;
     }
 

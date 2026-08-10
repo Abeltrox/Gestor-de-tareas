@@ -11,15 +11,15 @@ public class tareas {
     private String descripcion;
     private prioridad prioridad;
     private estados estado;
-    private String usuario; 
+    private usuario asignado; // ← corregido: guarda el objeto usuario, no un String
 
     public tareas(int id, String titulo, String descripcion, prioridad prioridad) {
         this.id = id;
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.prioridad = prioridad;
-        this.estado = estados.POR_REALIZAR; 
-        this.usuario = null;
+        this.estado = estados.POR_REALIZAR;
+        this.asignado = null;
     }
 
     public int getId() {
@@ -46,12 +46,12 @@ public class tareas {
         this.estado = estado;
     }
 
-    public String getAsignado() {
-        return usuario;
+    public usuario getAsignado() {
+        return asignado;
     }
 
-    public void setAsignado(usuario usuario) {
-        this.usuario = usuario.getNombre();
+    public void setAsignado(usuario asignado) {
+        this.asignado = asignado;
     }
 
     @Override
